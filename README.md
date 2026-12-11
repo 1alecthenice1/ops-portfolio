@@ -1,16 +1,31 @@
 # Operations portfolio
 
-Write-ups from running my own infrastructure, in the formats data center
-operations uses: incident reports, root-cause analyses and methods of procedure.
-I'm an industrial electrician moving into critical facility and data center
-operations; these show how I troubleshoot, document and control change.
+Write-ups from running my own always-on server, in the formats a critical
+environment team works in: incident reports, root-cause analyses, methods of
+procedure (MOPs) and change control. I'm an industrial electrician with a
+background in medium-voltage power restoration and AWS data center engineering
+operations, moving into critical environment engineering. These show how I
+protect uptime, isolate faults, follow procedure and document the work.
+
+## How this maps to critical environment work
+
+| Practice | Where it shows |
+|---|---|
+| Incident response and uptime | Service restored first, then root cause, then alerting so it can't recur silently |
+| Root-cause analysis | Causes ruled out in order, measured rather than guessed, failed path isolated with a swap test |
+| Backup power | Traced a diode-OR backup supply on the schematic, verified the fix with primary power removed |
+| MOPs and change control | Tested off-production first, scripted steps with safety interlocks, rollback defined at three levels |
+| Monitoring and maintenance | Alerting on key failure modes, backups proven by restore tests |
+| Vendor coordination | Tracked the vendor's fix upstream and backported it under a staged rollout |
+
+## Write-ups
 
 | Write-up | What it shows |
 |---|---|
 | [Incident report: USB-C controller failure and display blackout](docs/incident-usb-c-display-stall.md) | Log correlation across subsystems, vendor fix backport, staged rollout with rollback, alerting for recurrence |
 | [RCA: slow, unreliable Wi-Fi on a server board](docs/rca-wifi-noise.md) | Ruling out causes in order, measuring the noise floor, EMI from the board, swap test to isolate a failed path; 1.4 → 17 MB/s |
-| [Clock backup battery, from the schematic to a verified fix](docs/rtc-backup-battery.md) | Reading a schematic (diode-OR backup supply), choosing the right cell, verifying with power removed |
-| [Change management and monitoring on a two-drive server](docs/change-management-and-monitoring.md) | Test system before production, three rollback levels, safety interlocks in scripts, alerting, backups with restore tests |
+| [Clock backup battery, from the schematic to a verified fix](docs/rtc-backup-battery.md) | Reading a backup-supply schematic, choosing the right cell, verifying with primary power removed |
+| [Change management and monitoring on a two-drive server](docs/change-management-and-monitoring.md) | MOP-style change: test system before production, three rollback levels, safety interlocks in scripts, alerting, backups with restore tests |
 
 ## Related projects
 
@@ -24,4 +39,4 @@ operations; these show how I troubleshoot, document and control change.
 ## Environment
 
 ARM64 server board (Orange Pi 6 Plus, CIX CD8180), two NVMe drives, NixOS with
-the whole system declared in Git, encrypted disks, on a UPS.
+the whole system declared in Git, encrypted disks, UPS-backed power.
