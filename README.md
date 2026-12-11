@@ -40,7 +40,7 @@ protect uptime, isolate faults, follow procedure and document the work.
 
 ### How the software work carries over
 
-| In these projects | In a data center |
+| In these projects | In a critical environment |
 |---|---|
 | Every package pinned; any machine builds the same system; a known-good version is one step back | Standard configurations without drift; a back-out plan for every change |
 | Extra rights for one program by verified identity, over one checked channel | Segmented building-management, power-monitoring and OT networks; least-privilege vendor access |
