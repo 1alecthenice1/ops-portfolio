@@ -31,10 +31,23 @@ protect uptime, isolate faults, follow procedure and document the work.
 
 - [android-native-nix](https://github.com/1alecthenice1/android-native-nix): root-cause
   work on a locked-down Android system, least-privilege permission design, measured
-  2–21× speed-up.
+  2–21× speed-up. It became the base for on-device AI: five apps on the phone use its
+  TPU and Claude through one narrow, verified path ([one request, step by
+  step](https://github.com/1alecthenice1/android-native-nix#one-request-end-to-end-read-the-text)).
 - [lineage-rango-android-native-nix](https://github.com/1alecthenice1/lineage-rango-android-native-nix):
   a fault-tolerant, cost-controlled cloud build pipeline (spot VMs that restart
   themselves after being reclaimed, about $2.20 a build) with signed releases.
+
+### How the software work carries over
+
+| In these projects | In a data center |
+|---|---|
+| Every package pinned; any machine builds the same system; a known-good version is one step back | Standard configurations without drift; a back-out plan for every change |
+| Extra rights for one program by verified identity, over one checked channel | Segmented building-management, power-monitoring and OT networks; least-privilege vendor access |
+| AI on the device's own accelerator, next to the data; the agent acts only after a person approves | AI beside the equipment that works when the uplink is down, with the technician authorizing |
+| Automatic fallback when a piece is missing | Fail safe: degrade instead of going down (transfer switches, N+1) |
+| Acceptance tests and before/after benchmarks | Commissioning functional tests and baseline readings |
+| Test system first, signed updates, verified installs | Staged changes under a method of procedure |
 
 ## Environment
 
