@@ -1,7 +1,7 @@
 # Operations portfolio
 
-Write-ups from running my own always-on server, in the formats a critical
-environment team works in: incident reports, root-cause analyses, methods of
+Write-ups from running my own always-on server and from a simulated facility, in the
+formats a critical environment team works in: incident reports, root-cause analyses, methods of
 procedure (MOPs) and change control. I'm an industrial electrician with a
 background in medium-voltage power restoration and AWS data center engineering
 operations, moving into critical environment engineering. These show how I
@@ -16,6 +16,7 @@ protect uptime, isolate faults, follow procedure and document the work.
 | Backup power | Traced a diode-OR backup supply on the schematic, verified the fix with primary power removed |
 | MOPs and change control | Tested off-production first, scripted steps with safety interlocks, rollback defined at three levels |
 | Monitoring and maintenance | Alerting on key failure modes, backups proven by restore tests |
+| Rounds and trending | Readings verified against their own history as they are taken; developing faults found days to weeks before a limit, on a simulated site |
 | Vendor coordination | Tracked the vendor's fix upstream and backported it under a staged rollout |
 
 ## Write-ups
@@ -26,6 +27,7 @@ protect uptime, isolate faults, follow procedure and document the work.
 | [RCA: slow, unreliable Wi-Fi on a server board](docs/rca-wifi-noise.md) | Ruling out causes in order, measuring the noise floor, EMI from the board, swap test to isolate a failed path; 1.4 → 17 MB/s |
 | [Clock backup battery, from the schematic to a verified fix](docs/rtc-backup-battery.md) | Reading a backup-supply schematic, choosing the right cell, verifying with primary power removed |
 | [Change management and monitoring on a two-drive server](docs/change-management-and-monitoring.md) | MOP-style change: test system before production, three rollback levels, safety interlocks in scripts, alerting, backups with restore tests |
+| [Rounds sheets that check themselves](docs/rounds-trending.md) | Trending beyond fixed limits on a simulated 2N site: 190 of 200 planted faults found against 77 with limit checks alone; a real photo test that exposed a fault, reproduced and fixed |
 
 ## Related projects
 
