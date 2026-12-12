@@ -17,6 +17,7 @@ protect uptime, isolate faults, follow procedure and document the work.
 | MOPs and change control | Tested off-production first, scripted steps with safety interlocks, rollback defined at three levels |
 | Monitoring and maintenance | Alerting on key failure modes, backups proven by restore tests |
 | Rounds and trending | Readings verified against their own history as they are taken; developing faults found days to weeks before a limit, on a simulated site |
+| Maintenance documentation | The right page of the right manual for a job, with sources that can be checked, and a plain "this doesn't help" when it doesn't |
 | Vendor coordination | Tracked the vendor's fix upstream and backported it under a staged rollout |
 
 ## Write-ups
@@ -28,6 +29,7 @@ protect uptime, isolate faults, follow procedure and document the work.
 | [Clock backup battery, from the schematic to a verified fix](docs/rtc-backup-battery.md) | Reading a backup-supply schematic, choosing the right cell, verifying with primary power removed |
 | [Change management and monitoring on a two-drive server](docs/change-management-and-monitoring.md) | MOP-style change: test system before production, three rollback levels, safety interlocks in scripts, alerting, backups with restore tests |
 | [Rounds sheets that check themselves](docs/rounds-trending.md) | Trending beyond fixed limits on a simulated 2N site: 190 of 200 planted faults found against 77 with limit checks alone; a real photo test that exposed a fault, reproduced and fixed |
+| [From a reading to the right page of the manual](docs/manuals-for-the-job.md) | Turning a trend into maintenance questions with page-level sources; a too-generous test of my own, how I caught it, and what honest scoring changed |
 
 ## Related projects
 

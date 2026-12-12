@@ -21,13 +21,16 @@ swapped digits either causes a false alarm or hides a real one.
 
 ## Method
 
-1. **Capture.** The technician photographs the printed sheet. A small server at home
-   reads it on its own neural processor.
+![Left: a reading that doesn't fit its history, shown with its line from the photo. Right: the shift report with a falling fuel level and its limit](../images/rounds.png)
+
+1. **Capture.** The technician photographs the printed sheet, and a small server at
+   home reads it on its own neural processor. Or they type the readings while walking
+   the round, and a number that doesn't fit is pointed out at the gauge.
 2. **Verify before recording.** Every number is compared with its own history. A
    reading that doesn't fit is shown next to its line cut from the photo, with the
    usual value. It can't be saved until a person has checked, corrected or marked it
    as not taken.
-3. **No signal.** Photos taken in a plant room without reception wait on the phone.
+3. **No signal.** Photos and typed rounds wait on the phone until there is reception.
 4. **Analyze.** Ordinary arithmetic, no AI:
    - limits, confirmed by two rounds in a row
    - sudden changes
@@ -35,7 +38,8 @@ swapped digits either causes a false alarm or hides a real one.
      load or outdoor temperature explains
    - totals no single gauge shows: if UPS-A plus UPS-B passes 90 %, one unit can no
      longer carry the load, and 2N exists only on paper
-5. **Report.** What needs attention, what to watch, and how long until the limit.
+5. **Report.** What needs attention, what to watch, and how long until the limit. Each
+   finding can be taken to the [manuals](manuals-for-the-job.md) with one tap.
 
 Planned work is logged, so a filter change or a refill isn't reported as a fault.
 
@@ -79,13 +83,23 @@ below. Wide, tilted sheets were added to the test set, which reproduced the faul
 (90 % read correctly). Three changes fixed it: matching along the page's measured
 tilt, reading the page as one piece, and ignoring row numbers mistaken for text.
 
+## A skipped gauge is not a healthy gauge
+
+While testing typed rounds I saved one with only 2 of the 31 readings. The report came
+back clean: the falling fuel level had disappeared, because the tank hadn't been read
+that time. That is the dangerous kind of error, because it looks like good news.
+
+Now a finding stays in the report for up to three days without a new reading, marked
+"not read this time", and the report lists what wasn't read. An automatic test covers
+the case, and the fault-detection results above did not change.
+
 ## Limits
 
 - The simulation and the analysis have the same author. Real faults are messier, so
   these figures show that the method works, not how it would do on a live site.
 - Slow battery ageing is the weakest result. Float current is no substitute for
   impedance or capacity testing.
-- Printed sheets only, no handwriting yet.
+- Photos work for printed sheets only. Handwritten ones have to be typed in.
 - A finding says where to look. It is not a diagnosis, and it never tells anyone to
   operate equipment. Switching stays with the approved procedure and qualified people.
 
@@ -95,5 +109,6 @@ tilt, reading the page as one piece, and ignoring row numbers mistaken for text.
 - Compare a reading with what drives it (load, weather, run hours), not only with a
   fixed number.
 - Check data at the point of entry, while the gauge is still in front of you.
+- Missing data must never read as "all clear".
 - Test with the real thing early. One photo found a fault that 96 generated
   sheets had not.
