@@ -35,9 +35,9 @@ tool is instructed never to write a switching sequence. It only says what the
 approved procedure has to cover.
 
 It connects to the [rounds trending](rounds-trending.md): a finding such as "GEN-2
-fuel level falling 0.41 % a day" becomes a question to all manuals at once. For that
-one it pointed to pipe joints, valve packing, filter drains left open, the gauge
-itself, and fuel moved between tanks.
+fuel level falling 0.41 % a day" becomes a question to all manuals at once. In the
+finished app the answer takes about 35 seconds. For that one it pointed to pipe joints,
+valve packing, filter drains left open, the gauge itself, and fuel moved between tanks.
 
 ## How it finds the page
 

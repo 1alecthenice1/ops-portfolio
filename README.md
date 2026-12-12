@@ -26,6 +26,7 @@ protect uptime, isolate faults, follow procedure and document the work.
 |---|---|
 | [Incident report: USB-C controller failure and display blackout](docs/incident-usb-c-display-stall.md) | Log correlation across subsystems, vendor fix backport, staged rollout with rollback, alerting for recurrence |
 | [RCA: slow, unreliable Wi-Fi on a server board](docs/rca-wifi-noise.md) | Ruling out causes in order, measuring the noise floor, EMI from the board, swap test to isolate a failed path; 1.4 → 17 MB/s |
+| [RCA: a new fast link that connected but carried nothing](docs/rca-direct-link-timeouts.md) | Packet capture at the receiving end, a silent block in the operating system, why earlier tests missed it, and a fallback that kept it from being an outage; 3 → 110 MB/s |
 | [Clock backup battery, from the schematic to a verified fix](docs/rtc-backup-battery.md) | Reading a backup-supply schematic, choosing the right cell, verifying with primary power removed |
 | [Change management and monitoring on a two-drive server](docs/change-management-and-monitoring.md) | MOP-style change: test system before production, three rollback levels, safety interlocks in scripts, alerting, backups with restore tests |
 | [Rounds sheets that check themselves](docs/rounds-trending.md) | Trending beyond fixed limits on a simulated 2N site: 190 of 200 planted faults found against 77 with limit checks alone; a real photo test that exposed a fault, reproduced and fixed |
@@ -35,7 +36,7 @@ protect uptime, isolate faults, follow procedure and document the work.
 
 - [android-native-nix](https://github.com/1alecthenice1/android-native-nix): root-cause
   work on a locked-down Android system, least-privilege permission design, measured
-  2–21× speed-up. It became the base for on-device AI: five apps on the phone use its
+  2–21× speed-up. It became the base for on-device AI: several apps on the phone use its
   TPU and Claude through one narrow, verified path ([one request, step by
   step](https://github.com/1alecthenice1/android-native-nix#one-request-end-to-end-read-the-text)).
 - [lineage-rango-android-native-nix](https://github.com/1alecthenice1/lineage-rango-android-native-nix):
